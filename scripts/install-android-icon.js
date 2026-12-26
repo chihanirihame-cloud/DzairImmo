@@ -45,14 +45,14 @@ const adaptiveIcon = `<?xml version="1.0" encoding="utf-8"?>
 async function replaceDensityIcons() {
   const entries = await require('node:fs/promises').readdir(res, { withFileTypes: true });
   const densityDirs = entries
-    .filter(entry => entry.isDirectory() && /^mipmap-(?:mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi)(?:-v\\d+)?$/.test(entry.name))
+    .filter(entry => entry.isDirectory() && /^mipmap-(?:mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi)(?:-v\d+)?$/.test(entry.name))
     .map(entry => entry.name);
 
   for (const dir of densityDirs) {
     const folder = path.join(res, dir);
     const files = await require('node:fs/promises').readdir(folder);
     for (const name of files) {
-      if (/^ic_launcher(?:_round|_foreground)?\\.png$/.test(name)) {
+      if (/^ic_launcher(?:_round|_foreground)?\.png$/.test(name)) {
         await require('node:fs/promises').unlink(path.join(folder, name));
       }
     }
