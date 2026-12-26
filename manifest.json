@@ -1,0 +1,16 @@
+{
+  "name": "DZ IMMO — العقار بوضوح وثقة",
+  "short_name": "DZ IMMO",
+  "description": "منصة عقارية جزائرية للبيع والكراء",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2b3f",
+  "theme_color": "#0f2b3f",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
