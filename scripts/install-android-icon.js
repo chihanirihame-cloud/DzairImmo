@@ -42,6 +42,26 @@ const adaptiveIcon = `<?xml version="1.0" encoding="utf-8"?>
     <foreground android:drawable="@drawable/ic_launcher_foreground"/>
 </adaptive-icon>`;
 
+async function replaceDensityIcons() {
+  const entries = await require('node:fs/promises').readdir(res, { withFileTypes: true });
+  const densityDirs = entries
+    .filter(entry => entry.isDirectory() && /^mipmap-(?:mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi)(?:-v\\d+)?$/.test(entry.name))
+    .map(entry => entry.name);
+
+  for (const dir of densityDirs) {
+    const folder = path.join(res, dir);
+    const files = await require('node:fs/promises').readdir(folder);
+    for (const name of files) {
+      if (/^ic_launcher(?:_round|_foreground)?\\.png$/.test(name)) {
+        await require('node:fs/promises').unlink(path.join(folder, name));
+      }
+    }
+    await writeFile(path.join(folder, 'ic_launcher.xml'), legacyIcon, 'utf8');
+    await writeFile(path.join(folder, 'ic_launcher_round.xml'), legacyIcon, 'utf8');
+  }
+  console.log('تم استبدال صور launcher القديمة في جميع كثافات أندرويد.');
+}
+
 async function put(relative, content) {
   const file = path.join(res, relative);
   await mkdir(path.dirname(file), { recursive: true });
@@ -59,6 +79,7 @@ async function main() {
   await put('mipmap-anydpi/ic_launcher.xml', legacyIcon);
   await put('mipmap-anydpi-v26/ic_launcher.xml', adaptiveIcon);
   await put('mipmap-anydpi-v26/ic_launcher_round.xml', adaptiveIcon);
+  await replaceDensityIcons();
 
   let manifest = await readFile(manifestPath, 'utf8');
   const appTag = /<application\b([^>]*)>/s;
