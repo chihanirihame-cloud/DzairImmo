@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, fix/android-icon-and-build ]
   workflow_dispatch:
 
 jobs:
@@ -32,6 +32,7 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          node scripts/install-android-icon.js
 
       - name: 6. Build APK with Gradle
         run: |
