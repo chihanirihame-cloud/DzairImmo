@@ -13,18 +13,27 @@ const foreground = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M54,15 L14,49 L14,91 L42,91 L42,65 L66,65 L66,91 L94,91 L94,49 Z"/>
-    <path android:fillColor="#FF0FAE98" android:pathData="M54,22 L22,50 L22,83 L35,83 L35,57 L73,57 L73,83 L86,83 L86,50 Z"/>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M28,49 L54,27 L80,49 L74,56 L54,39 L34,56 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,18 L13,51 L19,58 L25,53 L25,89 L83,89 L83,53 L89,58 L95,51 Z"/>
+    <path android:fillColor="#FF0B8F62" android:pathData="M54,29 L30,49 L30,83 L47,83 L47,62 L61,62 L61,83 L78,83 L78,49 Z"/>
+    <path android:fillColor="#FFE53935" android:pathData="M54,18 L13,51 L19,58 L54,30 L89,58 L95,51 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M47,62 L61,62 L61,83 L47,83 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M36,53 L43,53 L43,60 L36,60 Z M65,53 L72,53 L72,60 L65,60 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15,91 L93,91 L93,96 L15,96 Z"/>
+    <path android:fillColor="#FFFFD54F" android:pathData="M54,38 C48,38 43,43 43,49 C43,55 48,60 54,60 C59,60 63,57 65,53 C63,56 60,57 57,57 C51,57 47,53 47,48 C47,44 50,40 54,38 Z"/>
+    <path android:fillColor="#FFFFD54F" android:pathData="M67,42 L69,47 L74,47 L70,50 L72,55 L67,52 L63,55 L64,50 L60,47 L65,47 Z"/>
 </vector>`;
 
 const legacyIcon = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF0F2B3F" android:pathData="M0,0 L108,0 L108,108 L0,108 Z"/>
-    <path android:fillColor="#FF0FAE98" android:pathData="M54,14 L10,50 L10,96 L39,96 L39,66 L69,66 L69,96 L98,96 L98,50 Z"/>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M18,49 L54,19 L90,49 L83,58 L54,34 L25,58 Z"/>
+    <path android:fillColor="#FF073B2A" android:pathData="M0,0 L108,0 L108,108 L0,108 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,18 L13,51 L19,58 L25,53 L25,89 L83,89 L83,53 L89,58 L95,51 Z"/>
+    <path android:fillColor="#FF0B8F62" android:pathData="M54,29 L30,49 L30,83 L47,83 L47,62 L61,62 L61,83 L78,83 L78,49 Z"/>
+    <path android:fillColor="#FFE53935" android:pathData="M54,18 L13,51 L19,58 L54,30 L89,58 L95,51 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M47,62 L61,62 L61,83 L47,83 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M36,53 L43,53 L43,60 L36,60 Z M65,53 L72,53 L72,60 L65,60 Z"/>
+    <path android:fillColor="#FFFFD54F" android:pathData="M67,42 L69,47 L74,47 L70,50 L72,55 L67,52 L63,55 L64,50 L60,47 L65,47 Z"/>
 </vector>`;
 
 const adaptiveIcon = `<?xml version="1.0" encoding="utf-8"?>
@@ -50,20 +59,18 @@ async function main() {
   await put('mipmap-anydpi/ic_launcher.xml', legacyIcon);
   await put('mipmap-anydpi-v26/ic_launcher.xml', adaptiveIcon);
   await put('mipmap-anydpi-v26/ic_launcher_round.xml', adaptiveIcon);
-  // Capacitor already creates @color/ic_launcher_background.
-  // Reuse it to avoid duplicate Android resource definitions.
 
   let manifest = await readFile(manifestPath, 'utf8');
-  const appTag = /<application\b([^>]*)>/s;
+  const appTag = /<application\\b([^>]*)>/s;
   if (!appTag.test(manifest)) throw new Error('تعذر العثور على عنصر application في AndroidManifest.xml.');
   manifest = manifest.replace(appTag, (whole, attrs) => {
     const cleaned = attrs
-      .replace(/\s+android:icon="[^"]*"/, '')
-      .replace(/\s+android:roundIcon="[^"]*"/, '');
+      .replace(/\\s+android:icon="[^"]*"/, '')
+      .replace(/\\s+android:roundIcon="[^"]*"/, '');
     return `<application${cleaned} android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">`;
   });
   await writeFile(manifestPath, manifest, 'utf8');
-  console.log('تم تثبيت أيقونة DZ IMMO الأصلية لمشروع Android.');
+  console.log('تم تثبيت أيقونة DZ IMMO الجديدة.');
 }
 
 main().catch(error => {
