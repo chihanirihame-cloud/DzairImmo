@@ -25,10 +25,7 @@ jobs:
           java-version: '17'
 
       - name: 4. Prepare web directory
-        run: |
-          mkdir -p www
-          cp index.html www/
-          cp manifest.json www/ 2>/dev/null || true
+        run: npm run build
 
       - name: 5. Install dependencies & add Android platform
         run: |

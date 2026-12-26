@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f2b3f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,8 +11,8 @@
 <meta name="description" content="DZ IMMO — منصة عقارية جزائرية للبيع والكراء بوضوح وثقة">
 <title>DZ IMMO | العقار بوضوح وثقة</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{
   --navy:#0f2b3f;--navy2:#173d50;--teal:#0a8a7a;--teal2:#0fae98;
@@ -24,10 +24,11 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Cairo",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Cairo",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;overflow-x:hidden}
 input,textarea{user-select:text;-webkit-user-select:text}
 button,input,select,textarea{font:inherit;font-family:inherit}
 button{cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
 img{display:block;max-width:100%;-webkit-user-drag:none}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1240px,calc(100% - 32px));margin:auto}
@@ -228,7 +229,7 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
     <div class="heroVisual">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="منزل عصري" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23173d50%22 width=%22600%22 height=%22400%22/><text x=%22300%22 y=%22200%22 fill=%22%2382e2c7%22 font-size=%2230%22 text-anchor=%22middle%22>DZ IMMO</text></svg>'">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="منزل عصري" onerror="handleImageError(this)">
       <div class="floatCard">
         <div class="ic">🛡️</div>
         <div><b>الشفافية قبل كل شيء</b><small>اعرف نوع التحقق وتاريخه وحدوده</small></div>
@@ -239,11 +240,11 @@ a{color:inherit;text-decoration:none}
 
 <div class="wrap searchWrap">
   <div class="searchBox">
-    <div class="field"><label>نوع العملية</label><select id="deal"><option value="">بيع وكراء</option><option>بيع</option><option>كراء</option></select></div>
-    <div class="field"><label>الولاية</label><select id="wilaya"><option value="">كل الولايات</option><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
-    <div class="field"><label>نوع العقار</label><select id="type"><option value="">كل الأنواع</option><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
-    <div class="field"><label>السعر الأقصى (دج)</label><input id="maxPrice" type="number" min="0" placeholder="بدون حد"></div>
-    <div class="field"><label>البلدية أو الحي</label><input id="keyword" placeholder="مثال: حيدرة، بئر الجير"></div>
+    <div class="field"><label for="deal">نوع العملية</label><select id="deal"><option value="">بيع وكراء</option><option>بيع</option><option>كراء</option></select></div>
+    <div class="field"><label for="wilaya">الولاية</label><select id="wilaya"><option value="">كل الولايات</option><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
+    <div class="field"><label for="type">نوع العقار</label><select id="type"><option value="">كل الأنواع</option><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
+    <div class="field"><label for="maxPrice">السعر الأقصى (دج)</label><input id="maxPrice" type="number" min="0" placeholder="بدون حد"></div>
+    <div class="field"><label for="keyword">البلدية أو الحي</label><input id="keyword" placeholder="مثال: حيدرة، بئر الجير"></div>
     <button class="btn" onclick="applySearch()">🔍 ابحث الآن</button>
   </div>
 </div>
@@ -273,8 +274,8 @@ a{color:inherit;text-decoration:none}
     <div class="sectionHead">
       <div><h2>عقارات مختارة</h2><p>عروض تجريبية لتوضيح طريقة العرض — ليست إعلانات فعلية.</p></div>
       <div class="toolbar">
-        <span class="resultMeta" id="resultCount"></span>
-        <select id="sort" onchange="sortResults()"><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="area">المساحة: الأكبر</option></select>
+        <span class="resultMeta" id="resultCount" aria-live="polite"></span>
+        <select id="sort" aria-label="ترتيب العقارات" onchange="sortResults()"><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="area">المساحة: الأكبر</option></select>
         <button class="btn outline small" onclick="resetSearch()">مسح الفلاتر</button>
       </div>
     </div>
@@ -343,24 +344,24 @@ a{color:inherit;text-decoration:none}
   <button class="btn outline small" onclick="clearCompare()">إلغاء</button>
 </div>
 
-<div class="modalBack" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')"><div class="modal" id="detailContent"></div></div>
+<div class="modalBack" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1" onclick="if(event.target===this)closeModal('detailModal')"><div class="modal" id="detailContent"></div></div>
 
-<div class="modalBack" id="publishModal" onclick="if(event.target===this)closeModal('publishModal')">
+<div class="modalBack" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle" tabindex="-1" onclick="if(event.target===this)closeModal('publishModal')">
   <div class="modal">
-    <div class="modalHead"><div><h2>إعداد إعلان عقاري</h2><small>تُحفظ البيانات محلياً على جهازك فقط.</small></div><button class="close" onclick="closeModal('publishModal')">×</button></div>
+    <div class="modalHead"><div><h2 id="publishTitle">إعداد إعلان عقاري</h2><small>تُحفظ البيانات محلياً على جهازك فقط.</small></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('publishModal')">×</button></div>
     <form id="publishForm">
       <div class="formGrid">
-        <div class="field"><label>عنوان الإعلان</label><input name="title" required maxlength="100" placeholder="مثال: شقة F3 في موقع هادئ"></div>
-        <div class="field"><label>صفة المعلن</label><select name="seller"><option>مالك فرد</option><option>وكالة عقارية — غير موثقة</option><option>مرقٍ عقاري — غير موثق</option></select></div>
-        <div class="field"><label>العملية</label><select name="deal"><option>بيع</option><option>كراء</option></select></div>
-        <div class="field"><label>نوع العقار</label><select name="type"><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
-        <div class="field"><label>الولاية</label><select name="wilaya"><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
-        <div class="field"><label>البلدية / الحي</label><input name="commune" required></div>
-        <div class="field"><label>السعر بالدينار</label><input name="price" type="number" min="1" required></div>
-        <div class="field"><label>المساحة م²</label><input name="area" type="number" min="1" required></div>
-        <div class="field"><label>عدد الغرف</label><input name="rooms" type="number" min="0"></div>
-        <div class="field"><label>صور العقار</label><input name="photos" type="file" accept="image/*" multiple></div>
-        <div class="field full"><label>الوصف</label><textarea name="desc" rows="3" placeholder="اذكر المواصفات الأساسية بوضوح"></textarea></div>
+        <div class="field"><label for="publishTitleInput">عنوان الإعلان</label><input id="publishTitleInput" name="title" required maxlength="100" placeholder="مثال: شقة F3 في موقع هادئ"></div>
+        <div class="field"><label for="publishSeller">صفة المعلن</label><select id="publishSeller" name="seller"><option>مالك فرد</option><option>وكالة عقارية — غير موثقة</option><option>مرقٍ عقاري — غير موثق</option></select></div>
+        <div class="field"><label for="publishDeal">العملية</label><select id="publishDeal" name="deal"><option>بيع</option><option>كراء</option></select></div>
+        <div class="field"><label for="publishType">نوع العقار</label><select id="publishType" name="type"><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
+        <div class="field"><label for="publishWilaya">الولاية</label><select id="publishWilaya" name="wilaya"><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
+        <div class="field"><label for="publishCommune">البلدية / الحي</label><input id="publishCommune" name="commune" required></div>
+        <div class="field"><label for="publishPrice">السعر بالدينار</label><input id="publishPrice" name="price" type="number" min="1" required></div>
+        <div class="field"><label for="publishArea">المساحة م²</label><input id="publishArea" name="area" type="number" min="1" required></div>
+        <div class="field"><label for="publishRooms">عدد الغرف</label><input id="publishRooms" name="rooms" type="number" min="0"></div>
+        <div class="field"><label for="publishPhotos">صور العقار</label><input id="publishPhotos" name="photos" type="file" accept="image/*" multiple></div>
+        <div class="field full"><label for="publishDescription">الوصف</label><textarea id="publishDescription" name="desc" rows="3" placeholder="اذكر المواصفات الأساسية بوضوح"></textarea></div>
       </div>
       <div class="notice">هذا النموذج لا يرسل إعلانك إلى الإنترنت. لا ترفع بطاقات هوية أو وثائق ملكية هنا.</div>
       <button class="btn" type="submit">💾 حفظ مسودة تجريبية</button>
@@ -368,11 +369,11 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<div class="modalBack" id="compareModal" onclick="if(event.target===this)closeModal('compareModal')">
-  <div class="modal"><div class="modalHead"><h2>مقارنة العقارات</h2><button class="close" onclick="closeModal('compareModal')">×</button></div><div id="compareContent"></div></div>
+<div class="modalBack" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" tabindex="-1" onclick="if(event.target===this)closeModal('compareModal')">
+  <div class="modal"><div class="modalHead"><h2 id="compareTitle">مقارنة العقارات</h2><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('compareModal')">×</button></div><div id="compareContent"></div></div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const FALLBACK='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23173d50%22 width=%22600%22 height=%22400%22/><text x=%22300%22 y=%22200%22 fill=%22%2382e2c7%22 font-size=%2224%22 text-anchor=%22middle%22>DZ IMMO</text></svg>';
@@ -384,49 +385,146 @@ const demo=[
 {id:5,title:'محل تجاري بواجهة واسعة',wilaya:'البليدة',commune:'وسط المدينة',type:'محل تجاري',deal:'كراء',price:95000,area:78,rooms:1,seller:'معلن فردي — مثال',desc:'بيانات اصطناعية لشرح عرض محل تجاري.',photos:['https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85']},
 {id:6,title:'شقة واسعة بإضاءة طبيعية',wilaya:'بجاية',commune:'تيشي',type:'شقة',deal:'بيع',price:24000000,area:118,rooms:4,seller:'حساب مهني تجريبي',desc:'بيانات اصطناعية. الصور للعرض التصميمي فقط.',photos:['https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1100&q=85']}
 ];
-let items=[...demo],filtered=[...items],favs=JSON.parse(localStorage.getItem('dzimmo_favs')||'[]'),compare=[];
+let items=[...demo],filtered=[...items],favs=[],compare=[];
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('fr-FR')+' دج',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modalFocus=new Map();
 function showToast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
-function openPublish(){$('publishModal').classList.add('show');pushBackState()}
-function closeModal(id){$(id).classList.remove('show')}
+function isSafePhotoSource(source){
+  if(typeof source!=='string'||source.length>5_000_000)return false;
+  if(source===FALLBACK)return true;
+  if(/^data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/]+={0,2}$/i.test(source))return true;
+  try{return new URL(source).protocol==='https:'}catch{return false}
+}
+function safePhotoSource(source){return isSafePhotoSource(source)?source:FALLBACK}
+function handleImageError(image){
+  if(image.dataset.fallbackApplied){image.onerror=null;return}
+  image.dataset.fallbackApplied='true';
+  image.src=FALLBACK;
+}
+function isValidFavorite(value){return Number.isSafeInteger(value)&&value>0}
+function isValidListing(item){
+  if(!item||typeof item!=='object'||Array.isArray(item)||!Number.isSafeInteger(item.id)||item.id<=0)return false;
+  if(!['title','wilaya','commune','type','deal','seller','desc'].every(key=>typeof item[key]==='string'&&item[key].length<=2000))return false;
+  if(!['بيع','كراء'].includes(item.deal)||!['شقة','فيلا','أرض','محل تجاري','مكتب'].includes(item.type))return false;
+  if(!Number.isFinite(item.price)||item.price<=0||!Number.isFinite(item.area)||item.area<=0||!Number.isFinite(item.rooms)||item.rooms<0)return false;
+  return Array.isArray(item.photos)&&item.photos.length>0&&item.photos.length<=5&&item.photos.every(isSafePhotoSource);
+}
+function loadStoredArray(key,validate,label){
+  let raw;
+  try{raw=localStorage.getItem(key)}catch(error){console.error(`تعذر قراءة ${label} من التخزين المحلي.`,error);showToast(`تعذر قراءة ${label} المحفوظة.`);return []}
+  if(raw===null)return [];
+  let values;
+  try{values=JSON.parse(raw)}catch(error){console.error(`بيانات ${label} المحفوظة غير صالحة.`,error);showToast(`تعذر قراءة ${label} المحفوظة.`);return []}
+  if(!Array.isArray(values)){console.error(`بيانات ${label} المحفوظة ليست قائمة.`);showToast(`تم تجاهل ${label} المحفوظة غير الصالحة.`);return []}
+  const valid=values.filter(validate);
+  if(valid.length!==values.length){console.error(`تم تجاهل عناصر غير صالحة في ${label} المحفوظة.`);showToast(`تم تجاهل بعض ${label} غير الصالحة.`)}
+  return valid;
+}
+function saveStoredArray(key,values,label){
+  try{localStorage.setItem(key,JSON.stringify(values));return true}
+  catch(error){console.error(`تعذر حفظ ${label} في التخزين المحلي.`,error);showToast(`تعذر حفظ ${label}. قد تكون مساحة التخزين ممتلئة.`);return false}
+}
+function openModal(id){
+  const modal=$(id);
+  modalFocus.set(id,document.activeElement);
+  modal.classList.add('show');
+  pushBackState();
+  const focusable=modal.querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])');
+  (focusable||modal).focus();
+}
+function openPublish(){openModal('publishModal')}
+function closeModal(id,fromPopState=false){
+  const modal=$(id);
+  if(!modal.classList.contains('show'))return;
+  modal.classList.remove('show');
+  const previousFocus=modalFocus.get(id);
+  modalFocus.delete(id);
+  if(previousFocus?.isConnected)previousFocus.focus();
+  if(!fromPopState&&history.state?.modal)history.back();
+}
 function render(arr=filtered){
   $('resultCount').textContent=arr.length+' نتائج تجريبية';
   $('favCount').textContent=favs.length;
   const grid=$('cards');
   if(!arr.length){grid.innerHTML='<div class="empty"><span class="em">🔍</span>لا توجد نتائج مطابقة. جرّب تغيير معايير البحث.</div>';updateCompare();return}
-  grid.innerHTML=arr.map(p=>`<article class="property"><div class="cover"><img src="${p.photos[0]}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${FALLBACK}'"><span class="pill ${p.deal==='كراء'?'rent':''}">${p.deal}</span><button class="heart ${favs.includes(p.id)?'active':''}" aria-label="المفضلة" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button><span class="photosCount">📷 ${p.photos.length}</span><label class="compareCheck"><input type="checkbox" ${compare.includes(p.id)?'checked':''} onchange="toggleCompare(${p.id})"> مقارنة</label></div><div class="pbody"><h3 class="pTitle">${esc(p.title)}</h3><div class="loc">📍 ${esc(p.commune)}، ${esc(p.wilaya)}</div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><div class="specs"><span>📐 ${p.area} م²</span><span>🛏 ${p.rooms||'—'} غرف</span><span>🏠 ${esc(p.type)}</span></div><div class="seller"><span class="sellerInfo">${esc(p.seller)}</span><span class="verify">● بيانات تجريبية</span></div><div class="pActions"><button class="btn light small" onclick="openDetail(${p.id})">التفاصيل</button><button class="btn outline small" onclick="toggleFav(${p.id})">♡ حفظ</button></div></div></article>`).join('');
+  grid.innerHTML=arr.map(p=>`<article class="property"><div class="cover"><img src="${esc(safePhotoSource(p.photos[0]))}" alt="${esc(p.title)}" loading="lazy" onerror="handleImageError(this)"><span class="pill ${p.deal==='كراء'?'rent':''}">${esc(p.deal)}</span><button class="heart ${favs.includes(p.id)?'active':''}" aria-label="المفضلة" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button><span class="photosCount">📷 ${p.photos.length}</span><label class="compareCheck"><input type="checkbox" ${compare.includes(p.id)?'checked':''} onchange="toggleCompare(${p.id})"> مقارنة</label></div><div class="pbody"><h3 class="pTitle">${esc(p.title)}</h3><div class="loc">📍 ${esc(p.commune)}، ${esc(p.wilaya)}</div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><div class="specs"><span>📐 ${p.area} م²</span><span>🛏 ${p.rooms||'—'} غرف</span><span>🏠 ${esc(p.type)}</span></div><div class="seller"><span class="sellerInfo">${esc(p.seller)}</span><span class="verify">● بيانات تجريبية</span></div><div class="pActions"><button class="btn light small" onclick="openDetail(${p.id})">التفاصيل</button><button class="btn outline small" onclick="toggleFav(${p.id})">♡ حفظ</button></div></div></article>`).join('');
   updateCompare();
 }
 function applySearch(){const d=$('deal').value,w=$('wilaya').value,t=$('type').value,k=$('keyword').value.toLowerCase(),m=+$('maxPrice').value;filtered=items.filter(p=>(!d||p.deal===d)&&(!w||p.wilaya===w)&&(!t||p.type===t)&&(!m||p.price<=m)&&(!k||(p.commune+p.wilaya+p.title).toLowerCase().includes(k)));sortResults(false);$('listings').scrollIntoView({behavior:'smooth'})}
 function sortResults(scroll=true){const s=$('sort').value;filtered.sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:s==='area'?b.area-a.area:b.id-a.id);render();if(scroll)$('listings').scrollIntoView({behavior:'smooth'})}
 function resetSearch(){$('deal').value=$('wilaya').value=$('type').value='';$('keyword').value=$('maxPrice').value='';filtered=[...items];render()}
 function quickType(t){$('type').value=t;applySearch()}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('dzimmo_favs',JSON.stringify(favs));render();showToast(favs.includes(id)?'✓ تمت الإضافة إلى المفضلة':'تم الحذف من المفضلة')}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];if(!saveStoredArray('dzimmo_favs',favs,'المفضلة')){render();return}render();showToast(favs.includes(id)?'✓ تمت الإضافة إلى المفضلة':'تم الحذف من المفضلة')}
 function showFavorites(){filtered=items.filter(p=>favs.includes(p.id));render();$('listings').scrollIntoView({behavior:'smooth'});showToast(favs.length?'عرض العقارات المحفوظة':'لا توجد عقارات محفوظة')}
-function openDetail(id){const p=items.find(x=>x.id===id);$('detailContent').innerHTML=`<div class="modalHead"><div><h2>${esc(p.title)}</h2><small>📍 ${esc(p.commune)}، ${esc(p.wilaya)} · ${p.deal}</small></div><button class="close" onclick="closeModal('detailModal')">×</button></div><div class="detailGrid"><div><img class="mainPhoto" id="mainPhoto" src="${p.photos[0]}" alt="${esc(p.title)}" onerror="this.src='${FALLBACK}'"><div class="thumbs">${p.photos.map((u,i)=>`<img class="${i===0?'sel':''}" src="${u}" onclick="changePhoto('${u}',this)" onerror="this.src='${FALLBACK}'">`).join('')}</div></div><div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><p style="font-size:13.5px;line-height:2">📐 المساحة: ${p.area} م²<br>🛏 الغرف: ${p.rooms||'غير محدد'}<br>🏠 النوع: ${esc(p.type)}<br>👤 الناشر: ${esc(p.seller)}</p><p style="font-size:13px;color:#4a5d6a;line-height:1.9">${esc(p.desc)}</p><div class="notice">عرض اصطناعي للتجربة. لا يوجد تحقق فعلي. لا تدفع أي مبلغ اعتماداً على إعلان فقط.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="toggleFav(${p.id});closeModal('detailModal')">♡ أضف للمفضلة</button><button class="btn outline" onclick="showToast('سيتم فتح نموذج التواصل في المنتج الفعلي.')">💬 تواصل</button></div></div></div>`;$('detailModal').classList.add('show');pushBackState()}
-function changePhoto(u,e){$('mainPhoto').src=u;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')}
+function openDetail(id){
+  const p=items.find(x=>x.id===id);
+  if(!p){showToast('تعذر العثور على العقار.');return}
+  $('detailContent').innerHTML=`<div class="modalHead"><div><h2 id="detailTitle">${esc(p.title)}</h2><small>📍 ${esc(p.commune)}، ${esc(p.wilaya)} · ${esc(p.deal)}</small></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('detailModal')">×</button></div><div class="detailGrid"><div><img class="mainPhoto" id="mainPhoto" src="${esc(safePhotoSource(p.photos[0]))}" alt="${esc(p.title)}" onerror="handleImageError(this)"><div class="thumbs">${p.photos.map((u,i)=>`<img class="${i===0?'sel':''}" src="${esc(safePhotoSource(u))}" alt="${esc(p.title)} — صورة ${i+1}" data-photo-index="${i}" onerror="handleImageError(this)">`).join('')}</div></div><div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><p style="font-size:13.5px;line-height:2">📐 المساحة: ${p.area} م²<br>🛏 الغرف: ${p.rooms||'غير محدد'}<br>🏠 النوع: ${esc(p.type)}<br>👤 الناشر: ${esc(p.seller)}</p><p style="font-size:13px;color:#4a5d6a;line-height:1.9">${esc(p.desc)}</p><div class="notice">عرض اصطناعي للتجربة. لا يوجد تحقق فعلي. لا تدفع أي مبلغ اعتماداً على إعلان فقط.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="toggleFav(${p.id});closeModal('detailModal')">♡ أضف للمفضلة</button><button class="btn outline" onclick="showToast('سيتم فتح نموذج التواصل في المنتج الفعلي.')">💬 تواصل</button></div></div></div>`;
+  $('detailContent').querySelectorAll('.thumbs img').forEach((thumbnail,index)=>thumbnail.addEventListener('click',()=>changePhoto(p.id,index,thumbnail)));
+  openModal('detailModal');
+}
+function changePhoto(id,index,element){
+  const property=items.find(item=>item.id===id),photo=property?.photos[index];
+  if(!photo)return;
+  $('mainPhoto').src=safePhotoSource(photo);
+  document.querySelectorAll('.thumbs img').forEach(image=>image.classList.remove('sel'));
+  element.classList.add('sel');
+}
 function toggleCompare(id){if(compare.includes(id))compare=compare.filter(x=>x!==id);else if(compare.length<3)compare.push(id);else{showToast('3 عقارات كحد أقصى');render();return}updateCompare()}
 function updateCompare(){$('compareBar').classList.toggle('show',compare.length>0);$('compareText').textContent='تم اختيار '+compare.length+' عقارات'}
 function clearCompare(){compare=[];render()}
-function openCompare(){const a=compare.map(id=>items.find(p=>p.id===id));$('compareContent').innerHTML=`<table class="compareTable"><tbody><tr><th>العقار</th>${a.map(p=>`<td><b>${esc(p.title)}</b></td>`).join('')}</tr><tr><th>الموقع</th>${a.map(p=>`<td>${esc(p.wilaya)}، ${esc(p.commune)}</td>`).join('')}</tr><tr><th>العملية</th>${a.map(p=>`<td>${p.deal}</td>`).join('')}</tr><tr><th>السعر</th>${a.map(p=>`<td>${fmt(p.price)}</td>`).join('')}</tr><tr><th>المساحة</th>${a.map(p=>`<td>${p.area} م²</td>`).join('')}</tr><tr><th>الغرف</th>${a.map(p=>`<td>${p.rooms||'—'}</td>`).join('')}</tr></tbody></table><div class="notice">المقارنة تعرض بيانات الإدخال فقط ولا تعني صحة الأسعار.</div>`;$('compareModal').classList.add('show');pushBackState()}
+function openCompare(){const a=compare.map(id=>items.find(p=>p.id===id)).filter(Boolean);$('compareContent').innerHTML=`<table class="compareTable"><tbody><tr><th>العقار</th>${a.map(p=>`<td><b>${esc(p.title)}</b></td>`).join('')}</tr><tr><th>الموقع</th>${a.map(p=>`<td>${esc(p.wilaya)}، ${esc(p.commune)}</td>`).join('')}</tr><tr><th>العملية</th>${a.map(p=>`<td>${esc(p.deal)}</td>`).join('')}</tr><tr><th>السعر</th>${a.map(p=>`<td>${fmt(p.price)}</td>`).join('')}</tr><tr><th>المساحة</th>${a.map(p=>`<td>${p.area} م²</td>`).join('')}</tr><tr><th>الغرف</th>${a.map(p=>`<td>${p.rooms||'—'}</td>`).join('')}</tr></tbody></table><div class="notice">المقارنة تعرض بيانات الإدخال فقط ولا تعني صحة الأسعار.</div>`;openModal('compareModal')}
+function readImageFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>typeof reader.result==='string'?resolve(reader.result):reject(new Error('لم يتم تحميل الصورة.'));
+    reader.onerror=()=>reject(reader.error||new Error('تعذر تحميل الصورة.'));
+    reader.onabort=()=>reject(new Error('تم إلغاء تحميل الصورة.'));
+    reader.readAsDataURL(file);
+  });
+}
 $('publishForm').addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target,d=new FormData(f),files=[...f.elements.photos.files];
-  const pics=await Promise.all(files.slice(0,5).map(file=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})));
-  const p={id:Date.now(),title:d.get('title'),wilaya:d.get('wilaya'),commune:d.get('commune'),type:d.get('type'),deal:d.get('deal'),price:+d.get('price'),area:+d.get('area'),rooms:+d.get('rooms'),seller:d.get('seller')+' — مسودة محلية',desc:d.get('desc')||'مسودة إعلان محلية.',photos:pics.length?pics:[FALLBACK]};
-  try{const mine=JSON.parse(localStorage.getItem('dzimmo_drafts')||'[]');mine.unshift(p);localStorage.setItem('dzimmo_drafts',JSON.stringify(mine));items.unshift(p);filtered=[...items];render();f.reset();closeModal('publishModal');$('listings').scrollIntoView({behavior:'smooth'});showToast('✓ حُفظت المسودة على جهازك')}catch(err){showToast('تعذر الحفظ: الصور كبيرة.')}
+  e.preventDefault();
+  const f=e.currentTarget,d=new FormData(f),files=[...f.elements.photos.files];
+  try{
+    const pics=await Promise.all(files.slice(0,5).map(readImageFile));
+    const p={id:Date.now(),title:d.get('title'),wilaya:d.get('wilaya'),commune:d.get('commune'),type:d.get('type'),deal:d.get('deal'),price:+d.get('price'),area:+d.get('area'),rooms:+d.get('rooms'),seller:d.get('seller')+' — مسودة محلية',desc:d.get('desc')||'مسودة إعلان محلية.',photos:pics.length?pics:[FALLBACK]};
+    if(!isValidListing(p)){showToast('تحقق من بيانات الإعلان والصور.');return}
+    const mine=loadStoredArray('dzimmo_drafts',isValidListing,'المسودات');
+    mine.unshift(p);
+    if(!saveStoredArray('dzimmo_drafts',mine,'المسودة'))return;
+    items.unshift(p);filtered=[...items];render();f.reset();closeModal('publishModal');$('listings').scrollIntoView({behavior:'smooth'});showToast('✓ حُفظت المسودة على جهازك');
+  }catch(error){
+    console.error('تعذر تحميل صور الإعلان أو حفظ المسودة.',error);
+    showToast('تعذر تحميل الصور أو حفظ المسودة. أعد المحاولة أو اختر صوراً أصغر.');
+  }
 });
-try{const mine=JSON.parse(localStorage.getItem('dzimmo_drafts')||'[]');items=[...mine,...demo];filtered=[...items]}catch(e){}
+favs=loadStoredArray('dzimmo_favs',isValidFavorite,'المفضلة');
+const savedDrafts=loadStoredArray('dzimmo_drafts',isValidListing,'المسودات');
+items=[...savedDrafts,...demo];filtered=[...items];
 render();
 
 window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>10)});
 
 // Android Back Button support
-let backStack=[];
-function pushBackState(){backStack.push(true);history.pushState({modal:true},'')}
+function pushBackState(){history.pushState({modal:true},'')}
 window.addEventListener('popstate',()=>{
-  if(backStack.length){backStack.pop();document.querySelectorAll('.modalBack.show').forEach(m=>m.classList.remove('show'))}
+  const openModals=[...document.querySelectorAll('.modalBack.show')];
+  const modal=openModals[openModals.length-1];
+  if(modal)closeModal(modal.id,true);
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+document.addEventListener('keydown',event=>{
+  const modal=[...document.querySelectorAll('.modalBack.show')].pop();
+  if(!modal)return;
+  if(event.key==='Escape'){event.preventDefault();closeModal(modal.id);return}
+  if(event.key!=='Tab')return;
+  const focusable=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+  if(!focusable.length){event.preventDefault();modal.focus();return}
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(error=>console.error('تعذر تسجيل service worker.',error))})}
 </script>
 </body>
 </html>
