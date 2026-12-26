@@ -57,12 +57,12 @@ async function main() {
 `);
 
   let manifest = await readFile(manifestPath, 'utf8');
-  const appTag = /<application\\b([^>]*)>/s;
+  const appTag = /<application\b([^>]*)>/s;
   if (!appTag.test(manifest)) throw new Error('تعذر العثور على عنصر application في AndroidManifest.xml.');
   manifest = manifest.replace(appTag, (whole, attrs) => {
     const cleaned = attrs
-      .replace(/\\s+android:icon="[^"]*"/, '')
-      .replace(/\\s+android:roundIcon="[^"]*"/, '');
+      .replace(/\s+android:icon="[^"]*"/, '');
+      .replace(/\s+android:roundIcon="[^"]*"/, '');
     return `<application${cleaned} android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">`;
   });
   await writeFile(manifestPath, manifest, 'utf8');
