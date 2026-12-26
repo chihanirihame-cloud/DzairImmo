@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "تطبيق داري للعقارات في الجزائر",
   "scripts": {
-    "build": "echo 'No build step needed'"
+    "build": "node scripts/prepare-web.js"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",

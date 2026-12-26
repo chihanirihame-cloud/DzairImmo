@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f2b3f"/>
+  <path d="M256 72 72 224v216h126V310h116v130h126V224L256 72Z" fill="#0fae98"/>
+  <text x="256" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="92" font-weight="700" fill="#fff">DZ</text>
+</svg>
