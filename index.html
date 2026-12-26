@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f2b3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="DZ IMMO — منصة عقارية جزائرية للبيع والكراء بوضوح وثقة">
+<title>DZ IMMO | العقار بوضوح وثقة</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --navy:#0f2b3f;--navy2:#173d50;--teal:#0a8a7a;--teal2:#0fae98;
+  --mint:#e6f7f2;--ink:#132433;--muted:#6c7d89;--line:#e5ecef;
+  --bg:#f4f7f8;--white:#fff;--gold:#c79445;--red:#e0445c;
+  --shadow-sm:0 2px 8px #0e2b3b0a;--shadow:0 10px 32px #0e2b3b14;
+  --shadow-lg:0 22px 55px #0e2b3b26;--trans:.22s cubic-bezier(.2,.7,.2,1);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Cairo",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+button,input,select,textarea{font:inherit;font-family:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none}
+img{display:block;max-width:100%;-webkit-user-drag:none}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,calc(100% - 32px));margin:auto}
+.top{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#cfe2e6;font-size:11.5px;padding:calc(8px + var(--safe-top)) 0 8px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.top span{opacity:.85;display:inline-flex;align-items:center;gap:6px}
+.top .dot{width:7px;height:7px;border-radius:50%;background:#3dd9b7;box-shadow:0 0 0 3px #3dd9b733;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #3dd9b766}50%{box-shadow:0 0 0 6px #3dd9b700}}
+.header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);transition:box-shadow var(--trans)}
+.header.scrolled{box-shadow:0 4px 20px #0e2b3b10}
+.bar{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy)}
+.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--teal2),#065a52);display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;box-shadow:0 8px 20px #087f7236;position:relative;overflow:hidden;flex-shrink:0}
+.mark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#ffffff40,transparent 55%)}
+.brand strong{display:block;font-size:19px;letter-spacing:.3px;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{color:#3c5260;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;transition:var(--trans)}
+.nav a:hover{background:var(--mint);color:var(--teal)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border-radius:12px;padding:12px 18px;font-weight:700;font-size:13.5px;background:var(--teal);color:#fff;transition:var(--trans);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.outline{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.light{background:var(--mint);color:var(--teal)}
+.btn.small{padding:9px 13px;font-size:12.5px;border-radius:10px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#1a7e72 0%,transparent 60%),linear-gradient(115deg,#0d2536 0%,#133c4a 55%,#0a6a61 100%);color:#fff;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:22px 22px;opacity:.5}
+.hero::after{content:"";position:absolute;inset:auto -80px -240px auto;width:560px;height:560px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05}
+.heroGrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:60px 0 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff33;background:#ffffff14;padding:7px 14px;border-radius:40px;color:#b7f2e3;font-size:12px;font-weight:600}
+.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:#3dd9b7;animation:pulse 2s ease-in-out infinite}
+.hero h1{font-size:clamp(32px,4.8vw,58px);line-height:1.22;margin:20px 0 14px;max-width:650px;font-weight:800;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#7be3ca,#3dd9b7 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9dee2;max-width:580px;font-size:15px;margin:0 0 26px;line-height:1.85}
+.heroButtons{display:flex;gap:11px;flex-wrap:wrap}
+.heroButtons .btn{padding:14px 22px;font-size:14px}
+.hero .outline{background:#ffffff10;color:#fff;border-color:#ffffff55}
+.heroVisual{position:relative}
+.heroVisual img{width:100%;height:390px;object-fit:cover;border-radius:26px;border:1px solid #ffffff45;box-shadow:0 30px 70px #04152188}
+.floatCard{position:absolute;bottom:-22px;right:-16px;background:#fff;color:var(--ink);padding:14px 18px;border-radius:16px;box-shadow:var(--shadow-lg);min-width:200px;display:flex;align-items:center;gap:12px;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floatCard .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.floatCard b{display:block;color:var(--navy);font-size:13.5px;font-weight:700}
+.floatCard small{color:var(--muted);font-size:11px;line-height:1.4;display:block}
+.searchWrap{position:relative;margin-top:-40px;z-index:10}
+.searchBox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.3fr auto;gap:10px;align-items:end}
+.field label{display:block;color:var(--muted);font-size:11.5px;margin-bottom:6px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:#f9fbfb;border-radius:11px;padding:12px;color:var(--ink);outline:none;transition:var(--trans);font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7ec5b6;background:#fff;box-shadow:0 0 0 4px #0a8a7a14}
+.searchBox .btn{padding:13px 22px;height:46px}
+.section{padding:48px 0}
+.sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.sectionHead h2{margin:0;font-size:24px;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:10px}
+.sectionHead h2::before{content:"";width:5px;height:24px;border-radius:4px;background:linear-gradient(180deg,var(--teal2),var(--teal))}
+.sectionHead p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;transition:var(--trans);display:flex;flex-direction:column;align-items:center;gap:4px}
+.cat:active{transform:scale(.97)}
+.cat .em{width:52px;height:52px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:26px;margin-bottom:4px}
+.cat b{display:block;font-size:13px;font-weight:700;color:var(--navy)}
+.cat small{color:var(--muted);font-size:10.5px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.trustItem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.trustItem .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.trustItem b{display:block;font-size:12.5px;color:var(--navy);font-weight:700}
+.trustItem small{display:block;color:var(--muted);font-size:10.5px;line-height:1.5}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar select{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:12.5px;font-weight:600}
+.resultMeta{font-size:12.5px;color:var(--muted);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.property{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--trans);display:flex;flex-direction:column}
+.property:active{transform:scale(.99)}
+.cover{height:220px;position:relative;background:#e6eeed;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pill{position:absolute;top:12px;right:12px;border-radius:9px;background:var(--teal);color:#fff;font-size:11.5px;padding:6px 11px;font-weight:700;box-shadow:0 4px 12px #0003}
+.pill.rent{background:#2a5a86}
+.heart{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:#d34d66;font-size:19px;box-shadow:0 4px 12px #0003;display:grid;place-items:center}
+.heart.active{background:#d34d66;color:#fff}
+.compareCheck{position:absolute;left:11px;bottom:11px;background:rgba(16,43,63,.92);color:#fff;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.compareCheck input{accent-color:var(--teal2);width:16px;height:16px}
+.photosCount{position:absolute;right:12px;bottom:12px;background:rgba(16,43,63,.9);color:#fff;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:5px}
+.pbody{padding:16px;display:flex;flex-direction:column;flex:1}
+.pTitle{font-size:15px;margin:0 0 5px;color:var(--navy);font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.loc{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:4px}
+.price{color:var(--teal);font-size:22px;font-weight:800;margin:10px 0;display:flex;align-items:baseline;gap:6px}
+.price small{font-size:11px;color:var(--muted);font-weight:500}
+.specs{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:11px;color:#5a6b76;font-size:12px;font-weight:600}
+.specs span{display:inline-flex;align-items:center;gap:5px}
+.seller{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:8px}
+.sellerInfo{font-size:11.5px;color:#526671;display:flex;align-items:center;gap:6px}
+.sellerInfo::before{content:"";width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#cfeee7,var(--mint));display:inline-block}
+.verify{display:inline-flex;gap:4px;align-items:center;color:#137c68;font-size:10.5px;font-weight:700;background:#e6f7f2;padding:4px 8px;border-radius:7px}
+.pActions{display:flex;gap:8px;margin-top:14px}
+.pActions .btn{flex:1;padding:10px;font-size:12.5px}
+.empty{grid-column:1/-1;background:#fff;border:1.5px dashed #cbd9dc;border-radius:16px;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .em{font-size:40px;display:block;margin-bottom:10px}
+.banner{background:linear-gradient(110deg,#0d2536,#0f7a6c);color:#fff;border-radius:24px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;inset:auto -60px -120px auto;width:280px;height:280px;border-radius:50%;background:#ffffff0f;box-shadow:0 0 0 40px #ffffff08}
+.banner > *{position:relative;z-index:1}
+.banner h2{margin:0;font-size:23px;font-weight:800}
+.banner p{margin:6px 0 0;color:#cfe6e4;font-size:13px;max-width:600px}
+.banner .btn{background:#fff;color:var(--navy);padding:13px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+.panel h3{margin:0 0 8px;color:var(--navy);font-size:16px;font-weight:700}
+.panel p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.8}
+.serviceList{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.service{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.service .em{width:46px;height:46px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px;margin-bottom:10px}
+.service b{display:block;margin:0 0 4px;font-size:13.5px;color:var(--navy);font-weight:700}
+.service small{color:var(--muted);font-size:12px;line-height:1.6;display:block}
+.proGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.proCard .num{font-size:36px;font-weight:900;line-height:1;position:absolute;top:14px;left:18px;background:linear-gradient(135deg,var(--teal2),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55}
+.proCard h3{margin:0 0 8px;font-size:15.5px;font-weight:700;color:var(--navy)}
+.proCard p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.legalBand{background:linear-gradient(135deg,#fff9ed,#fff4dd);border:1.5px solid #f0dfbd;border-radius:16px;padding:18px 22px;color:#735d36;font-size:12.5px;line-height:1.8}
+.legalBand b{display:block;margin-bottom:6px;color:#5c4a26;font-size:13.5px;font-weight:700}
+.footer{background:linear-gradient(180deg,var(--navy),#0a1f2e);color:#dce7ea;margin-top:44px;padding:40px 0 calc(20px + var(--safe-bottom))}
+.footerGrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.footer h4{font-size:13px;color:#fff;margin:0 0 12px;font-weight:700}
+.footer p,.footer small{color:#96acb3;font-size:12px;line-height:1.8}
+.footer a{color:#c5d9dd;font-size:12.5px;margin:7px 0;display:block}
+.footer .brand strong{color:#fff}
+.footer .brand small{color:#96acb3}
+.copy{border-top:1px solid #ffffff1a;margin-top:28px;padding-top:16px;color:#7f99a1;font-size:11px;text-align:center;line-height:1.7}
+.socials{display:flex;gap:8px;margin-top:14px}
+.socials a{width:36px;height:36px;border-radius:10px;background:#ffffff0d;display:grid;place-items:center;margin:0;font-size:14px}
+.modalBack{display:none;position:fixed;inset:0;background:rgba(6,23,34,.85);z-index:60;align-items:center;justify-content:center;padding:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modalBack.show{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:22px;width:min(940px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:var(--shadow-lg);animation:slideUp .28s cubic-bezier(.2,.7,.2,1);-webkit-overflow-scrolling:touch}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modalHead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.modalHead h2{font-size:18px;margin:0;color:var(--navy);font-weight:800}
+.modalHead small{color:var(--muted);font-size:12px}
+.close{background:#eef3f4;border-radius:10px;width:40px;height:40px;font-size:22px;color:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.detailGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.mainPhoto{width:100%;height:340px;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-sm)}
+.thumbs{display:flex;gap:8px;overflow:auto;margin-top:10px;padding-bottom:4px}
+.thumbs img{width:86px;height:62px;object-fit:cover;border-radius:9px;cursor:pointer;border:2.5px solid transparent;flex-shrink:0}
+.thumbs img.sel{border-color:var(--teal)}
+.notice{background:#fff7e8;border:1.5px solid #f0dfbc;color:#806333;padding:12px 14px;border-radius:12px;font-size:12px;margin:14px 0;line-height:1.7}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;z-index:90;font-size:13px;box-shadow:var(--shadow-lg);opacity:0;transition:var(--trans);pointer-events:none;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.compareBar{position:fixed;bottom:20px;right:50%;transform:translateX(50%) translateY(120px);background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;z-index:40;box-shadow:var(--shadow-lg);font-size:13px;opacity:0;transition:var(--trans);pointer-events:none;font-weight:600}
+.compareBar.show{opacity:1;transform:translateX(50%) translateY(0);pointer-events:auto}
+.compareBar .btn{padding:8px 14px;font-size:12px}
+.compareBar .outline{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)}
+.compareTable{width:100%;border-collapse:collapse;font-size:12.5px}
+.compareTable td,.compareTable th{padding:11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.compareTable th{color:var(--muted);font-weight:600;width:22%;background:#f9fbfb}
+.compareTable td b{color:var(--navy)}
+@media(max-width:1024px){.nav{display:none}.searchBox{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:repeat(2,1fr)}.footerGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.top .wrap{justify-content:center}.top span:last-child{display:none}.bar{height:64px}.brand strong{font-size:17px}.brand small{font-size:9.5px}.actions .btn.outline{display:none}.heroGrid{grid-template-columns:1fr;padding:40px 0 66px;gap:20px}.heroVisual{display:none}.hero h1{font-size:30px}.searchWrap{margin-top:-30px}.searchBox{grid-template-columns:1fr 1fr;padding:14px;gap:8px}.searchBox .field:nth-child(5){grid-column:1/-1}.searchBox .btn{grid-column:1/-1;width:100%}.section{padding:32px 0}.sectionHead{flex-direction:column;align-items:flex-start;gap:12px}.sectionHead h2{font-size:20px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:12px 6px}.cat .em{width:44px;height:44px;font-size:22px}.cat b{font-size:12px}.cat small{font-size:10px}.trust{grid-template-columns:1fr 1fr;gap:8px}.trustItem{padding:12px 10px;flex-direction:column;text-align:center;gap:8px}.trustItem b{font-size:12px}.trustItem small{font-size:10px}.cards{grid-template-columns:1fr;gap:14px}.cover{height:200px}.banner{flex-direction:column;align-items:flex-start;padding:22px}.banner h2{font-size:19px}.banner .btn{margin-top:8px;width:100%;justify-content:center}.grid2,.detailGrid,.footerGrid{grid-template-columns:1fr}.serviceList,.proGrid{grid-template-columns:1fr 1fr}.service{padding:14px}.service .em{width:40px;height:40px;font-size:18px}.mainPhoto{height:230px}.formGrid{grid-template-columns:1fr}.full{grid-column:auto}.compareBar{width:calc(100% - 24px);justify-content:space-between;flex-wrap:wrap}.modal{padding:16px;border-radius:18px}.floatCard{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <span><span class="dot"></span> منصة عقارية جزائرية — نموذج أولي</span>
+    <span>⚖️ البيانات للتجربة وليست عروضاً حقيقية</span>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap bar">
+    <a class="brand" href="#home">
+      <span class="mark">DZ</span>
+      <span><strong>DZ IMMO</strong><small>العقار بوضوح وثقة</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#listings">العقارات</a>
+      <a href="#professionals">المهنيون</a>
+      <a href="#services">الخدمات</a>
+      <a href="#how">كيف تعمل</a>
+    </nav>
+    <div class="actions">
+      <button class="btn outline small" onclick="showFavorites()">♡ المفضلة <span id="favCount">0</span></button>
+      <button class="btn" onclick="openPublish()">＋ أضف</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="wrap heroGrid">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span> منصة عقارية جزائرية متخصصة</span>
+      <h1>قرارك العقاري يبدأ من <em>معلومة واضحة.</em></h1>
+      <p>ابحث عن عقار للبيع أو الكراء، قارن العروض، وتعرّف على صفة المعلن وما تم التحقق منه فعلاً — دون وعود زائفة أو شارات مضللة.</p>
+      <div class="heroButtons">
+        <button class="btn" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">اكتشف العقارات ←</button>
+        <button class="btn outline" onclick="openPublish()">انشر عقارك</button>
+      </div>
+    </div>
+    <div class="heroVisual">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="منزل عصري" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23173d50%22 width=%22600%22 height=%22400%22/><text x=%22300%22 y=%22200%22 fill=%22%2382e2c7%22 font-size=%2230%22 text-anchor=%22middle%22>DZ IMMO</text></svg>'">
+      <div class="floatCard">
+        <div class="ic">🛡️</div>
+        <div><b>الشفافية قبل كل شيء</b><small>اعرف نوع التحقق وتاريخه وحدوده</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap searchWrap">
+  <div class="searchBox">
+    <div class="field"><label>نوع العملية</label><select id="deal"><option value="">بيع وكراء</option><option>بيع</option><option>كراء</option></select></div>
+    <div class="field"><label>الولاية</label><select id="wilaya"><option value="">كل الولايات</option><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
+    <div class="field"><label>نوع العقار</label><select id="type"><option value="">كل الأنواع</option><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
+    <div class="field"><label>السعر الأقصى (دج)</label><input id="maxPrice" type="number" min="0" placeholder="بدون حد"></div>
+    <div class="field"><label>البلدية أو الحي</label><input id="keyword" placeholder="مثال: حيدرة، بئر الجير"></div>
+    <button class="btn" onclick="applySearch()">🔍 ابحث الآن</button>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sectionHead"><div><h2>تصفح حسب نوع العقار</h2><p>اختصر طريق البحث واختر الصنف المناسب.</p></div></div>
+    <div class="categories">
+      <button class="cat" onclick="quickType('شقة')"><span class="em">🏢</span><b>شقق</b><small>سكنات وشقق</small></button>
+      <button class="cat" onclick="quickType('فيلا')"><span class="em">🏡</span><b>فيلات</b><small>منازل مستقلة</small></button>
+      <button class="cat" onclick="quickType('أرض')"><span class="em">🌳</span><b>أراضٍ</b><small>قطع وأراضٍ</small></button>
+      <button class="cat" onclick="quickType('محل تجاري')"><span class="em">🏬</span><b>محلات</b><small>تجاري وحرفي</small></button>
+      <button class="cat" onclick="quickType('مكتب')"><span class="em">💼</span><b>مكاتب</b><small>فضاءات مهنية</small></button>
+      <button class="cat" onclick="resetSearch()"><span class="em">⌂</span><b>الكل</b><small>جميع الأصناف</small></button>
+    </div>
+    <div class="trust">
+      <div class="trustItem"><div class="ic">🛡️</div><div><b>تحقق محدد</b><small>نوضح ما تم فحصه وما لم يتم</small></div></div>
+      <div class="trustItem"><div class="ic">📋</div><div><b>بيانات منظمة</b><small>تفاصيل تسهّل المقارنة</small></div></div>
+      <div class="trustItem"><div class="ic">🚩</div><div><b>مكافحة التضليل</b><small>إبلاغ ومراجعة دورية</small></div></div>
+      <div class="trustItem"><div class="ic">🔐</div><div><b>خصوصية الوثائق</b><small>لا تظهر المستندات للعامة</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="listings" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sectionHead">
+      <div><h2>عقارات مختارة</h2><p>عروض تجريبية لتوضيح طريقة العرض — ليست إعلانات فعلية.</p></div>
+      <div class="toolbar">
+        <span class="resultMeta" id="resultCount"></span>
+        <select id="sort" onchange="sortResults()"><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="area">المساحة: الأكبر</option></select>
+        <button class="btn outline small" onclick="resetSearch()">مسح الفلاتر</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap"><div class="banner"><div><h2>تملك عقاراً وتريد عرضه؟</h2><p>أنشئ إعلاناً منظماً، أضف الصور والتفاصيل، واحتفظ بالتحكم في معلومات الاتصال.</p></div><button class="btn" onclick="openPublish()">ابدأ إعداد الإعلان ←</button></div></div>
+</section>
+
+<section class="section" id="professionals">
+  <div class="wrap">
+    <div class="sectionHead"><div><h2>فضاء المهنيين</h2><p>مساحات عمل منفصلة للأفراد والوكالات والمرقّين.</p></div></div>
+    <div class="proGrid">
+      <div class="proCard"><div class="num">01</div><h3>الوكالات العقارية</h3><p>ملف مهني، إدارة الإعلانات، استيراد بيانات، متابعة طلبات العملاء. شارة الاعتماد لا تظهر إلا بعد مراجعة المستندات.</p></div>
+      <div class="proCard"><div class="num">02</div><h3>المرقّون العقاريون</h3><p>صفحات المشاريع والوحدات ومراحل الإنجاز، مع التحقق من صفة المرقّي قبل تفعيل العرض المهني.</p></div>
+      <div class="proCard"><div class="num">03</div><h3>مقدمو الخدمات</h3><p>دليل مستقل للمهنيين المساندين، مع وصف دقيق للنشاط دون منح صفة وسيط عقاري تلقائياً.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sectionHead"><div><h2>خدمات ومعلومات مرافقة</h2><p>محتوى يساعد المستخدم على التحضير، ولا يحل محل الجهات المختصة.</p></div></div>
+    <div class="serviceList">
+      <div class="service"><div class="em">⚖️</div><b>دليل ما قبل الشراء</b><small>أسئلة ووثائق ينبغي التحقق منها لدى الموثق والجهات المختصة.</small></div>
+      <div class="service"><div class="em">🧾</div><b>دليل إجراءات الكراء</b><small>نقاط عملية لفهم الإعلان وشروط العقد والتزامات الأطراف.</small></div>
+      <div class="service"><div class="em">🏗️</div><b>المشاريع العقارية</b><small>مساحة مخصصة للمشاريع مع تمييز المرقّين والتحقق من مستنداتهم.</small></div>
+      <div class="service"><div class="em">📍</div><b>دليل الولايات</b><small>تصنيف جغرافي موحد يسهل البحث والمقارنة.</small></div>
+      <div class="service"><div class="em">📊</div><b>مقارنة العروض</b><small>مقارنة السعر والمساحة والمواصفات دون ادعاء تقييم رسمي.</small></div>
+      <div class="service"><div class="em">🚨</div><b>الإبلاغ عن إعلان</b><small>قناة للإبلاغ عن التكرار أو التضليل أو الاحتيال.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="panel"><h3>كيف نعرض شارات التحقق؟</h3><p>لا نستخدم شارة عامة توحي بضمان العقار. كل شارة محددة: هاتف مؤكد، هوية حساب تمت مراجعتها، اعتماد مهني تمت مراجعته، أو مستند صرح الناشر بوجوده.</p><button class="btn light small" onclick="showToast('في المنتج الفعلي ستظهر تفاصيل التحقق وتاريخه لكل حساب.')">معرفة المزيد</button></div>
+      <div class="legalBand"><b>⚠️ تنبيه قانوني مهم</b>نشر إعلان أو إرفاق وثيقة لا يثبت الملكية ولا سلامة الوضعية القانونية أو العمرانية للعقار. يجب التحقق من الوثائق لدى الجهات المختصة والموثق قبل أي التزام أو دفع.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footerGrid">
+      <div>
+        <a class="brand" href="#home"><span class="mark">DZ</span><span><strong>DZ IMMO</strong><small>العقار بوضوح وثقة</small></span></a>
+        <p style="margin-top:14px">منصة عقارية جزائرية قيد التطوير. هدفها تنظيم الإعلانات وتحسين الشفافية وتسهيل الوصول إلى المهنيين.</p>
+        <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◉</a><a href="#" aria-label="LinkedIn">in</a></div>
+      </div>
+      <div><h4>استكشف</h4><a href="#listings">العقارات</a><a href="#professionals">المهنيون</a><a href="#services">الخدمات</a></div>
+      <div><h4>قانوني</h4><a href="#how">حدود التحقق</a><a href="#how">الخصوصية</a><a href="#how">شروط النشر</a></div>
+      <div><h4>تواصل</h4><a href="#">📧 contact@dzimmo.dz</a><a href="#">📞 021 XX XX XX</a><a href="#">📍 الجزائر العاصمة</a></div>
+    </div>
+    <div class="copy">© DZ IMMO — نموذج تجريبي. جميع الإعلانات والأسعار اصطناعية لأغراض العرض فقط.</div>
+  </div>
+</footer>
+
+<div class="compareBar" id="compareBar">
+  <span id="compareText">تم اختيار 0 عقارات</span>
+  <button class="btn small" onclick="openCompare()">قارن الآن</button>
+  <button class="btn outline small" onclick="clearCompare()">إلغاء</button>
+</div>
+
+<div class="modalBack" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')"><div class="modal" id="detailContent"></div></div>
+
+<div class="modalBack" id="publishModal" onclick="if(event.target===this)closeModal('publishModal')">
+  <div class="modal">
+    <div class="modalHead"><div><h2>إعداد إعلان عقاري</h2><small>تُحفظ البيانات محلياً على جهازك فقط.</small></div><button class="close" onclick="closeModal('publishModal')">×</button></div>
+    <form id="publishForm">
+      <div class="formGrid">
+        <div class="field"><label>عنوان الإعلان</label><input name="title" required maxlength="100" placeholder="مثال: شقة F3 في موقع هادئ"></div>
+        <div class="field"><label>صفة المعلن</label><select name="seller"><option>مالك فرد</option><option>وكالة عقارية — غير موثقة</option><option>مرقٍ عقاري — غير موثق</option></select></div>
+        <div class="field"><label>العملية</label><select name="deal"><option>بيع</option><option>كراء</option></select></div>
+        <div class="field"><label>نوع العقار</label><select name="type"><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل تجاري</option><option>مكتب</option></select></div>
+        <div class="field"><label>الولاية</label><select name="wilaya"><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>تيبازة</option><option>بجاية</option></select></div>
+        <div class="field"><label>البلدية / الحي</label><input name="commune" required></div>
+        <div class="field"><label>السعر بالدينار</label><input name="price" type="number" min="1" required></div>
+        <div class="field"><label>المساحة م²</label><input name="area" type="number" min="1" required></div>
+        <div class="field"><label>عدد الغرف</label><input name="rooms" type="number" min="0"></div>
+        <div class="field"><label>صور العقار</label><input name="photos" type="file" accept="image/*" multiple></div>
+        <div class="field full"><label>الوصف</label><textarea name="desc" rows="3" placeholder="اذكر المواصفات الأساسية بوضوح"></textarea></div>
+      </div>
+      <div class="notice">هذا النموذج لا يرسل إعلانك إلى الإنترنت. لا ترفع بطاقات هوية أو وثائق ملكية هنا.</div>
+      <button class="btn" type="submit">💾 حفظ مسودة تجريبية</button>
+    </form>
+  </div>
+</div>
+
+<div class="modalBack" id="compareModal" onclick="if(event.target===this)closeModal('compareModal')">
+  <div class="modal"><div class="modalHead"><h2>مقارنة العقارات</h2><button class="close" onclick="closeModal('compareModal')">×</button></div><div id="compareContent"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FALLBACK='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23173d50%22 width=%22600%22 height=%22400%22/><text x=%22300%22 y=%22200%22 fill=%22%2382e2c7%22 font-size=%2224%22 text-anchor=%22middle%22>DZ IMMO</text></svg>';
+const demo=[
+{id:1,title:'شقة عصرية بإطلالة مفتوحة',wilaya:'الجزائر',commune:'حيدرة',type:'شقة',deal:'بيع',price:28500000,area:135,rooms:4,seller:'معلن فردي — مثال',desc:'بيانات اصطناعية لتوضيح بطاقة العقار. يجب التحقق من جميع المعلومات والوثائق قبل أي التزام.',photos:['https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1100&q=85']},
+{id:2,title:'فيلا عائلية بحديقة',wilaya:'وهران',commune:'بئر الجير',type:'فيلا',deal:'بيع',price:52000000,area:310,rooms:6,seller:'حساب مهني تجريبي',desc:'بيانات اصطناعية. لا تمثل عرضاً متاحاً للبيع.',photos:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85']},
+{id:3,title:'شقة F3 قريبة من المرافق',wilaya:'قسنطينة',commune:'علي منجلي',type:'شقة',deal:'كراء',price:65000,area:92,rooms:3,seller:'معلن فردي — مثال',desc:'بيانات اصطناعية لتوضيح تفاصيل الكراء.',photos:['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85']},
+{id:4,title:'قطعة أرض في موقع عمراني',wilaya:'تيبازة',commune:'شرشال',type:'أرض',deal:'بيع',price:14800000,area:420,rooms:0,seller:'معلن فردي — مثال',desc:'بيانات اصطناعية. يجب التحقق من طبيعة الأرض وقواعد التعمير والوثائق لدى الجهات المختصة.',photos:['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85']},
+{id:5,title:'محل تجاري بواجهة واسعة',wilaya:'البليدة',commune:'وسط المدينة',type:'محل تجاري',deal:'كراء',price:95000,area:78,rooms:1,seller:'معلن فردي — مثال',desc:'بيانات اصطناعية لشرح عرض محل تجاري.',photos:['https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85']},
+{id:6,title:'شقة واسعة بإضاءة طبيعية',wilaya:'بجاية',commune:'تيشي',type:'شقة',deal:'بيع',price:24000000,area:118,rooms:4,seller:'حساب مهني تجريبي',desc:'بيانات اصطناعية. الصور للعرض التصميمي فقط.',photos:['https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85','https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1100&q=85']}
+];
+let items=[...demo],filtered=[...items],favs=JSON.parse(localStorage.getItem('dzimmo_favs')||'[]'),compare=[];
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('fr-FR')+' دج',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showToast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+function openPublish(){$('publishModal').classList.add('show');pushBackState()}
+function closeModal(id){$(id).classList.remove('show')}
+function render(arr=filtered){
+  $('resultCount').textContent=arr.length+' نتائج تجريبية';
+  $('favCount').textContent=favs.length;
+  const grid=$('cards');
+  if(!arr.length){grid.innerHTML='<div class="empty"><span class="em">🔍</span>لا توجد نتائج مطابقة. جرّب تغيير معايير البحث.</div>';updateCompare();return}
+  grid.innerHTML=arr.map(p=>`<article class="property"><div class="cover"><img src="${p.photos[0]}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${FALLBACK}'"><span class="pill ${p.deal==='كراء'?'rent':''}">${p.deal}</span><button class="heart ${favs.includes(p.id)?'active':''}" aria-label="المفضلة" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button><span class="photosCount">📷 ${p.photos.length}</span><label class="compareCheck"><input type="checkbox" ${compare.includes(p.id)?'checked':''} onchange="toggleCompare(${p.id})"> مقارنة</label></div><div class="pbody"><h3 class="pTitle">${esc(p.title)}</h3><div class="loc">📍 ${esc(p.commune)}، ${esc(p.wilaya)}</div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><div class="specs"><span>📐 ${p.area} م²</span><span>🛏 ${p.rooms||'—'} غرف</span><span>🏠 ${esc(p.type)}</span></div><div class="seller"><span class="sellerInfo">${esc(p.seller)}</span><span class="verify">● بيانات تجريبية</span></div><div class="pActions"><button class="btn light small" onclick="openDetail(${p.id})">التفاصيل</button><button class="btn outline small" onclick="toggleFav(${p.id})">♡ حفظ</button></div></div></article>`).join('');
+  updateCompare();
+}
+function applySearch(){const d=$('deal').value,w=$('wilaya').value,t=$('type').value,k=$('keyword').value.toLowerCase(),m=+$('maxPrice').value;filtered=items.filter(p=>(!d||p.deal===d)&&(!w||p.wilaya===w)&&(!t||p.type===t)&&(!m||p.price<=m)&&(!k||(p.commune+p.wilaya+p.title).toLowerCase().includes(k)));sortResults(false);$('listings').scrollIntoView({behavior:'smooth'})}
+function sortResults(scroll=true){const s=$('sort').value;filtered.sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:s==='area'?b.area-a.area:b.id-a.id);render();if(scroll)$('listings').scrollIntoView({behavior:'smooth'})}
+function resetSearch(){$('deal').value=$('wilaya').value=$('type').value='';$('keyword').value=$('maxPrice').value='';filtered=[...items];render()}
+function quickType(t){$('type').value=t;applySearch()}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('dzimmo_favs',JSON.stringify(favs));render();showToast(favs.includes(id)?'✓ تمت الإضافة إلى المفضلة':'تم الحذف من المفضلة')}
+function showFavorites(){filtered=items.filter(p=>favs.includes(p.id));render();$('listings').scrollIntoView({behavior:'smooth'});showToast(favs.length?'عرض العقارات المحفوظة':'لا توجد عقارات محفوظة')}
+function openDetail(id){const p=items.find(x=>x.id===id);$('detailContent').innerHTML=`<div class="modalHead"><div><h2>${esc(p.title)}</h2><small>📍 ${esc(p.commune)}، ${esc(p.wilaya)} · ${p.deal}</small></div><button class="close" onclick="closeModal('detailModal')">×</button></div><div class="detailGrid"><div><img class="mainPhoto" id="mainPhoto" src="${p.photos[0]}" alt="${esc(p.title)}" onerror="this.src='${FALLBACK}'"><div class="thumbs">${p.photos.map((u,i)=>`<img class="${i===0?'sel':''}" src="${u}" onclick="changePhoto('${u}',this)" onerror="this.src='${FALLBACK}'">`).join('')}</div></div><div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><p style="font-size:13.5px;line-height:2">📐 المساحة: ${p.area} م²<br>🛏 الغرف: ${p.rooms||'غير محدد'}<br>🏠 النوع: ${esc(p.type)}<br>👤 الناشر: ${esc(p.seller)}</p><p style="font-size:13px;color:#4a5d6a;line-height:1.9">${esc(p.desc)}</p><div class="notice">عرض اصطناعي للتجربة. لا يوجد تحقق فعلي. لا تدفع أي مبلغ اعتماداً على إعلان فقط.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="toggleFav(${p.id});closeModal('detailModal')">♡ أضف للمفضلة</button><button class="btn outline" onclick="showToast('سيتم فتح نموذج التواصل في المنتج الفعلي.')">💬 تواصل</button></div></div></div>`;$('detailModal').classList.add('show');pushBackState()}
+function changePhoto(u,e){$('mainPhoto').src=u;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')}
+function toggleCompare(id){if(compare.includes(id))compare=compare.filter(x=>x!==id);else if(compare.length<3)compare.push(id);else{showToast('3 عقارات كحد أقصى');render();return}updateCompare()}
+function updateCompare(){$('compareBar').classList.toggle('show',compare.length>0);$('compareText').textContent='تم اختيار '+compare.length+' عقارات'}
+function clearCompare(){compare=[];render()}
+function openCompare(){const a=compare.map(id=>items.find(p=>p.id===id));$('compareContent').innerHTML=`<table class="compareTable"><tbody><tr><th>العقار</th>${a.map(p=>`<td><b>${esc(p.title)}</b></td>`).join('')}</tr><tr><th>الموقع</th>${a.map(p=>`<td>${esc(p.wilaya)}، ${esc(p.commune)}</td>`).join('')}</tr><tr><th>العملية</th>${a.map(p=>`<td>${p.deal}</td>`).join('')}</tr><tr><th>السعر</th>${a.map(p=>`<td>${fmt(p.price)}</td>`).join('')}</tr><tr><th>المساحة</th>${a.map(p=>`<td>${p.area} م²</td>`).join('')}</tr><tr><th>الغرف</th>${a.map(p=>`<td>${p.rooms||'—'}</td>`).join('')}</tr></tbody></table><div class="notice">المقارنة تعرض بيانات الإدخال فقط ولا تعني صحة الأسعار.</div>`;$('compareModal').classList.add('show');pushBackState()}
+$('publishForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,d=new FormData(f),files=[...f.elements.photos.files];
+  const pics=await Promise.all(files.slice(0,5).map(file=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})));
+  const p={id:Date.now(),title:d.get('title'),wilaya:d.get('wilaya'),commune:d.get('commune'),type:d.get('type'),deal:d.get('deal'),price:+d.get('price'),area:+d.get('area'),rooms:+d.get('rooms'),seller:d.get('seller')+' — مسودة محلية',desc:d.get('desc')||'مسودة إعلان محلية.',photos:pics.length?pics:[FALLBACK]};
+  try{const mine=JSON.parse(localStorage.getItem('dzimmo_drafts')||'[]');mine.unshift(p);localStorage.setItem('dzimmo_drafts',JSON.stringify(mine));items.unshift(p);filtered=[...items];render();f.reset();closeModal('publishModal');$('listings').scrollIntoView({behavior:'smooth'});showToast('✓ حُفظت المسودة على جهازك')}catch(err){showToast('تعذر الحفظ: الصور كبيرة.')}
+});
+try{const mine=JSON.parse(localStorage.getItem('dzimmo_drafts')||'[]');items=[...mine,...demo];filtered=[...items]}catch(e){}
+render();
+
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>10)});
+
+// Android Back Button support
+let backStack=[];
+function pushBackState(){backStack.push(true);history.pushState({modal:true},'')}
+window.addEventListener('popstate',()=>{
+  if(backStack.length){backStack.pop();document.querySelectorAll('.modalBack.show').forEach(m=>m.classList.remove('show'))}
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
