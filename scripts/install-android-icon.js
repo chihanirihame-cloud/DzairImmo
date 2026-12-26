@@ -50,11 +50,8 @@ async function main() {
   await put('mipmap-anydpi/ic_launcher.xml', legacyIcon);
   await put('mipmap-anydpi-v26/ic_launcher.xml', adaptiveIcon);
   await put('mipmap-anydpi-v26/ic_launcher_round.xml', adaptiveIcon);
-  await put('values/ic_launcher_colors.xml', `<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ic_launcher_background">#0F2B3F</color>
-</resources>
-`);
+  // Capacitor already creates @color/ic_launcher_background.
+  // Reuse it to avoid duplicate Android resource definitions.
 
   let manifest = await readFile(manifestPath, 'utf8');
   const appTag = /<application\b([^>]*)>/s;
