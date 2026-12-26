@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>DzairImmo — داري Pro | السوق العقارية الجزائرية</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 1040px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .prop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .prop-title { margin: 0; font-size: 1rem; }
+    .price { color: #34d399; font-weight: 700; font-size: 1rem; margin: 8px 0; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    button.btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi small { color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.05rem; color: #6ee7b7; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
+    .empty { color: var(--muted); text-align: center; padding: 24px; }
+    .phone-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div class="brand">
+        <h1>DzairImmo — داري Pro</h1>
+        <p>منصة عقارية محلية للجزائر (تخزين محلي على الجهاز)</p>
+      </div>
+      <span class="badge" id="statsBadge">0 عقار</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <strong>تنبيه شفافية:</strong> الأسعار، الرسوم، والأقساط المعروضة هنا محاكاة تقديرية غير ملزمة، والبيانات المضافة تُحفظ محلياً في جهازك فقط ما لم تربط التطبيق بخادم خارجي. التحقق القانوني النهائي يتم عبر العقود الرسمية والموثق.
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="explore">تصفح العقارات</button>
+      <button class="tab-btn" data-tab="add">إضافة إعلان</button>
+      <button class="tab-btn" data-tab="compare">المقارنة والمفضلة</button>
+      <button class="tab-btn" data-tab="calc">محاكي التكلفة</button>
+    </div>
+
+    <section id="explore" class="panel active">
+      <div class="card">
+        <div class="filters">
+          <div>
+            <label for="fWilaya">الولاية</label>
+            <select id="fWilaya">
+              <option value="">كل الولايات</option>
+              <option value="الجزائر">الجزائر</option>
+              <option value="وهران">وهران</option>
+              <option value="قسنطينة">قسنطينة</option>
+              <option value="سطيف">سطيف</option>
+              <option value="بليدة">البليدة</option>
+            </select>
+          </div>
+          <div>
+            <label for="fType">نوع العقار</label>
+            <select id="fType">
+              <option value="">الكل</option>
+              <option value="شقة">شقة</option>
+              <option value="فيلا">فيلا</option>
+              <option value="قطعة أرض">قطعة أرض</option>
+              <option value="محل تجاري">محل تجاري</option>
+            </select>
+          </div>
+          <div>
+            <label for="fDeal">الصيغة</label>
+            <select id="fDeal">
+              <option value="">بيع وكراء</option>
+              <option value="بيع">بيع</option>
+              <option value="كراء">كراء</option>
+            </select>
+          </div>
+          <div>
+            <label for="fMaxPrice">السقف السعري (دج)</label>
+            <input id="fMaxPrice" type="number" placeholder="مثال: 25000000" />
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="listingsGrid"></div>
+    </section>
+
+    <section id="add" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">إضافة إعلان عقاري (محلي)</h2>
+        <form id="addForm">
+          <div class="filters">
+            <div>
+              <label for="title">عنوان العقار</label>
+              <input id="title" required placeholder="مثال: شقة F4 مطلة — حيدرة" />
+            </div>
+            <div>
+              <label for="wilaya">الولاية</label>
+              <select id="wilaya">
+                <option value="الجزائر">الجزائر</option>
+                <option value="وهران">وهران</option>
+                <option value="قسنطينة">قسنطينة</option>
+                <option value="سطيف">سطيف</option>
+                <option value="بليدة">البليدة</option>
+              </select>
+            </div>
+            <div>
+              <label for="commune">البلدية / الحي</label>
+              <input id="commune" required placeholder="مثال: الدرارية" />
+            </div>
+            <div>
+              <label for="type">النوع</label>
+              <select id="type">
+                <option value="شقة">شقة</option>
+                <option value="فيلا">فيلا</option>
+                <option value="قطعة أرض">قطعة أرض</option>
+                <option value="محل تجاري">محل تجاري</option>
+              </select>
+            </div>
+            <div>
+              <label for="deal">الصيغة</label>
+              <select id="deal">
+                <option value="بيع">بيع</option>
+                <option value="كراء">كراء</option>
+              </select>
+            </div>
+            <div>
+              <label for="area">المساحة (م²)</label>
+              <input id="area" type="number" required value="110" />
+            </div>
+            <div>
+              <label for="price">السعر (دج)</label>
+              <input id="price" type="number" required value="18500000" />
+            </div>
+            <div>
+              <label for="doc">الوثيقة المصرح بها</label>
+              <select id="doc">
+                <option value="عقد ملكية ودفتر عقاري">عقد ملكية ودفتر عقاري</option>
+                <option value="عقد عرفي / قيد التحقق">عقد عرفي / قيد التحقق</option>
+                <option value="بيع على التصاميم VSP">بيع على التصاميم VSP</option>
+              </select>
+            </div>
+            <div>
+              <label for="phone">رقم هاتف للتواصل (اختياري)</label>
+              <input id="phone" placeholder="0550000000" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px">
+            <label for="notes">ملاحظات إضافية</label>
+            <textarea id="notes" rows="2" placeholder="الطابق، المصعد، موقف السيارات..."></textarea>
+          </div>
+          <button class="btn" type="submit">حفظ الإعلان في الجهاز</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="compare" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">جدول المقارنة (حتى 3 عقارات)</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>العقار</th>
+                <th>الموقع</th>
+                <th>النوع</th>
+                <th>المساحة</th>
+                <th>السعر</th>
+                <th>الوثيقة</th>
+                <th>إزالة</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">المفضلة المحفوظة</h2>
+        <div class="grid" id="favGrid"></div>
+      </div>
+    </section>
+
+    <section id="calc" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">محاكي التكلفة التقديرية والأقساط</h2>
+        <div class="filters">
+          <div>
+            <label for="cPrice">سعر العقار (دج)</label>
+            <input id="cPrice" type="number" value="15000000" />
+          </div>
+          <div>
+            <label for="cFeeRate">نسبة تقديرية للرسوم والأتعاب (%)</label>
+            <input id="cFeeRate" type="number" step="0.5" value="6" />
+          </div>
+          <div>
+            <label for="cDownPct">الدفعة الأولى (%)</label>
+            <input id="cDownPct" type="number" value="30" />
+          </div>
+          <div>
+            <label for="cYears">مدة التقسيط التقديرية (سنوات)</label>
+            <input id="cYears" type="number" value="10" />
+          </div>
+        </div>
+        <button class="btn" id="calcBtn" type="button">احسب التقدير</button>
+        <div class="kpi-grid" id="calcResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "dzairimmo_pro_state_v1";
+    const seedProperties = [
+      { id: 1, title: "شقة F3 مشمسة", wilaya: "الجزائر", commune: "الدرارية", type: "شقة", deal: "بيع", area: 88, price: 14800000, doc: "عقد ملكية ودفتر عقاري", phone: "0551234567", notes: "إقامة مغلقة ومصعد" },
+      { id: 2, title: "فيلا عصرية بحديقة", wilaya: "وهران", commune: "بئر الجير", type: "فيلا", deal: "بيع", area: 240, price: 42000000, doc: "عقد ملكية ودفتر عقاري", phone: "0662345678", notes: "مرآب لسيارتين" },
+      { id: 3, title: "شقة F4 للكراء السنوي", wilaya: "قسنطينة", commune: "علي منجلي", type: "شقة", deal: "كراء", area: 105, price: 65000, doc: "عقد ملكية ودفتر عقاري", phone: "0773456789", notes: "قريبة من الخدمات" },
+      { id: 4, title: "قطعة أرض صالحة للبناء", wilaya: "سطيف", commune: "العلمة", type: "قطعة أرض", deal: "بيع", area: 300, price: 19500000, doc: "بيع على التصاميم VSP", phone: "0559876543", notes: "واجهة مزدوجة" }
+    ];
+
+    const defaultState = { properties: seedProperties, favorites: [1], compare: [1, 2] };
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function fmtDZD(n) {
+      return Number(n || 0).toLocaleString("ar-DZ") + " دج";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        renderAll();
+      });
+    });
+
+    function propertyCard(p, showPhoneMap = {}) {
+      const isFav = state.favorites.includes(p.id);
+      const isCmp = state.compare.includes(p.id);
+      const revealed = Boolean(showPhoneMap[p.id]);
+      return `
+        <article class="card">
+          <div class="prop-top">
+            <h3 class="prop-title">${escapeHtml(p.title)}</h3>
+            <span class="badge">${escapeHtml(p.deal)}</span>
+          </div>
+          <div class="price">${fmtDZD(p.price)}${p.deal === "كراء" ? " / شهر" : ""}</div>
+          <div class="meta">${escapeHtml(p.wilaya)} — ${escapeHtml(p.commune)} • ${escapeHtml(p.type)} • ${p.area} م²<br/>الوثيقة: ${escapeHtml(p.doc)}</div>
+          <div class="meta">${escapeHtml(p.notes || "")}</div>
+          <div class="actions">
+            <button class="btn secondary" onclick="toggleFav(${p.id})">${isFav ? "إزالة من المفضلة" : "مفضلة"}</button>
+            <button class="btn secondary" onclick="toggleCompare(${p.id})">${isCmp ? "في المقارنة" : "قارن"}</button>
+            <button class="btn" onclick="revealPhone(${p.id})">${revealed ? "إخفاء الرقم" : "إظهار الرقم"}</button>
+          </div>
+          ${revealed ? `<div class="phone-box">رقم معلن غير محقق ميدانياً: <strong>${escapeHtml(p.phone || "غير متوفر")}</strong></div>` : ""}
+        </article>
+      `;
+    }
+
+    const phoneRevealed = {};
+    window.revealPhone = id => { phoneRevealed[id] = !phoneRevealed[id]; renderListings(); };
+    window.toggleFav = id => {
+      state.favorites = state.favorites.includes(id)
+        ? state.favorites.filter(x => x !== id)
+        : [...state.favorites, id];
+      saveState();
+      renderAll();
+    };
+    window.toggleCompare = id => {
+      if (state.compare.includes(id)) {
+        state.compare = state.compare.filter(x => x !== id);
+      } else {
+        if (state.compare.length >= 3) state.compare.shift();
+        state.compare.push(id);
+      }
+      saveState();
+      renderAll();
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderListings() {
+      const w = document.getElementById("fWilaya").value;
+      const t = document.getElementById("fType").value;
+      const d = document.getElementById("fDeal").value;
+      const maxP = Number(document.getElementById("fMaxPrice").value || 0);
+      const list = state.properties.filter(p =>
+        (!w || p.wilaya === w) &&
+        (!t || p.type === t) &&
+        (!d || p.deal === d) &&
+        (!maxP || p.price <= maxP)
+      );
+      document.getElementById("statsBadge").textContent = `${list.length} / ${state.properties.length} عقار`;
+      const grid = document.getElementById("listingsGrid");
+      grid.innerHTML = list.length ? list.map(p => propertyCard(p, phoneRevealed)).join("") : `<div class="card empty">لا توجد عقارات مطابقة للفلترة الحالية.</div>`;
+    }
+
+    function renderCompareAndFav() {
+      const cmpItems = state.properties.filter(p => state.compare.includes(p.id));
+      const body = document.getElementById("compareBody");
+      body.innerHTML = cmpItems.length ? cmpItems.map(p => `
+        <tr>
+          <td>${escapeHtml(p.title)}</td>
+          <td>${escapeHtml(p.wilaya)} — ${escapeHtml(p.commune)}</td>
+          <td>${escapeHtml(p.type)}</td>
+          <td>${p.area} م²</td>
+          <td>${fmtDZD(p.price)}</td>
+          <td>${escapeHtml(p.doc)}</td>
+          <td><button class="btn secondary" onclick="toggleCompare(${p.id})">حذف</button></td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" class="empty">اختر عقارات للضغط على "قارن".</td></tr>`;
+
+      const favItems = state.properties.filter(p => state.favorites.includes(p.id));
+      document.getElementById("favGrid").innerHTML = favItems.length
+        ? favItems.map(p => propertyCard(p, phoneRevealed)).join("")
+        : `<div class="card empty">لا توجد عقارات في المفضلة بعد.</div>`;
+    }
+
+    function calcCost() {
+      const price = Math.max(0, Number(document.getElementById("cPrice").value || 0));
+      const rate = Math.max(0, Number(document.getElementById("cFeeRate").value || 0));
+      const downPct = Math.min(100, Math.max(0, Number(document.getElementById("cDownPct").value || 0)));
+      const years = Math.max(1, Number(document.getElementById("cYears").value || 1));
+
+      const fees = price * (rate / 100);
+      const total = price + fees;
+      const downPayment = price * (downPct / 100);
+      const remaining = Math.max(0, price - downPayment);
+      const monthly = remaining / (years * 12);
+
+      document.getElementById("calcResult").innerHTML = `
+        <div class="kpi"><small>الرسوم التقديرية</small><strong>${fmtDZD(Math.round(fees))}</strong></div>
+        <div class="kpi"><small>الإجمالي التقديري</small><strong>${fmtDZD(Math.round(total))}</strong></div>
+        <div class="kpi"><small>الدفعة الأولى</small><strong>${fmtDZD(Math.round(downPayment))}</strong></div>
+        <div class="kpi"><small>قسط شهري (تقريبي بدون فوائد)</small><strong>${fmtDZD(Math.round(monthly))}</strong></div>
+      `;
+    }
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const newProp = {
+        id: Date.now(),
+        title: document.getElementById("title").value.trim(),
+        wilaya: document.getElementById("wilaya").value,
+        commune: document.getElementById("commune").value.trim(),
+        type: document.getElementById("type").value,
+        deal: document.getElementById("deal").value,
+        area: Number(document.getElementById("area").value || 0),
+        price: Number(document.getElementById("price").value || 0),
+        doc: document.getElementById("doc").value,
+        phone: document.getElementById("phone").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+      state.properties.unshift(newProp);
+      saveState();
+      e.target.reset();
+      document.querySelector('[data-tab="explore"]').click();
+    });
+
+    ["fWilaya", "fType", "fDeal", "fMaxPrice"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderListings);
+    });
+    document.getElementById("calcBtn").addEventListener("click", calcCost);
+
+    function renderAll() {
+      renderListings();
+      renderCompareAndFav();
+      calcCost();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
