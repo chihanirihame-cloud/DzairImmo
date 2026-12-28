@@ -156,7 +156,7 @@ a{color:inherit;text-decoration:none}
 .footer .brand small{color:#96acb3}
 .copy{border-top:1px solid #ffffff1a;margin-top:28px;padding-top:16px;color:#7f99a1;font-size:11px;text-align:center;line-height:1.7}
 .socials{display:flex;gap:8px;margin-top:14px}
-.socials a{width:36px;height:36px;border-radius:10px;background:#ffffff0d;display:grid;place-items:center;margin:0;font-size:14px}
+.socials span{width:36px;height:36px;border-radius:10px;background:#ffffff0d;display:grid;place-items:center;margin:0;font-size:14px;opacity:.65;cursor:not-allowed}
 .modalBack{display:none;position:fixed;inset:0;background:rgba(6,23,34,.85);z-index:60;align-items:center;justify-content:center;padding:16px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .modalBack.show{display:flex;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -315,7 +315,7 @@ a{color:inherit;text-decoration:none}
 <section class="section" id="how">
   <div class="wrap">
     <div class="grid2">
-      <div class="panel"><h3>كيف نعرض شارات التحقق؟</h3><p>لا نستخدم شارة عامة توحي بضمان العقار. كل شارة محددة: هاتف مؤكد، هوية حساب تمت مراجعتها، اعتماد مهني تمت مراجعته، أو مستند صرح الناشر بوجوده.</p><button class="btn light small" onclick="showToast('في المنتج الفعلي ستظهر تفاصيل التحقق وتاريخه لكل حساب.')">معرفة المزيد</button></div>
+      <div class="panel"><h3>كيف نعرض شارات التحقق؟</h3><p>لا نستخدم شارة عامة توحي بضمان العقار. كل شارة محددة: هاتف مؤكد، هوية حساب تمت مراجعتها، اعتماد مهني تمت مراجعته، أو مستند صرح الناشر بوجوده.</p><button class="btn light small" type="button" onclick="showVerificationInfo()">معرفة المزيد</button></div>
       <div class="legalBand"><b>⚠️ تنبيه قانوني مهم</b>نشر إعلان أو إرفاق وثيقة لا يثبت الملكية ولا سلامة الوضعية القانونية أو العمرانية للعقار. يجب التحقق من الوثائق لدى الجهات المختصة والموثق قبل أي التزام أو دفع.</div>
     </div>
   </div>
@@ -328,11 +328,11 @@ a{color:inherit;text-decoration:none}
       <div>
         <a class="brand" href="#home"><span class="mark">DZ</span><span><strong>DZ IMMO</strong><small>العقار بوضوح وثقة</small></span></a>
         <p style="margin-top:14px">منصة عقارية جزائرية قيد التطوير. هدفها تنظيم الإعلانات وتحسين الشفافية وتسهيل الوصول إلى المهنيين.</p>
-        <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◉</a><a href="#" aria-label="LinkedIn">in</a></div>
+        <div class="socials" aria-label="روابط التواصل الاجتماعي"><span aria-disabled="true" title="سيُضاف الرابط بعد الإطلاق">f</span><span aria-disabled="true" title="سيُضاف الرابط بعد الإطلاق">◉</span><span aria-disabled="true" title="سيُضاف الرابط بعد الإطلاق">in</span></div>
       </div>
       <div><h4>استكشف</h4><a href="#listings">العقارات</a><a href="#professionals">المهنيون</a><a href="#services">الخدمات</a></div>
       <div><h4>قانوني</h4><a href="#how">حدود التحقق</a><a href="#how">الخصوصية</a><a href="#how">شروط النشر</a></div>
-      <div><h4>تواصل</h4><a href="#">📧 contact@dzimmo.dz</a><a href="#">📞 021 XX XX XX</a><a href="#">📍 الجزائر العاصمة</a></div>
+      <div><h4>تواصل</h4><p>قنوات التواصل الرسمية ستُضاف بعد إطلاق المنصة.</p><p>📍 الجزائر العاصمة</p></div>
     </div>
     <div class="copy">© DZ IMMO — نموذج تجريبي. جميع الإعلانات والأسعار اصطناعية لأغراض العرض فقط.</div>
   </div>
@@ -371,6 +371,15 @@ a{color:inherit;text-decoration:none}
 
 <div class="modalBack" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" tabindex="-1" onclick="if(event.target===this)closeModal('compareModal')">
   <div class="modal"><div class="modalHead"><h2 id="compareTitle">مقارنة العقارات</h2><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('compareModal')">×</button></div><div id="compareContent"></div></div>
+</div>
+
+<div class="modalBack" id="verificationModal" role="dialog" aria-modal="true" aria-labelledby="verificationTitle" tabindex="-1" onclick="if(event.target===this)closeModal('verificationModal')">
+  <div class="modal">
+    <div class="modalHead"><h2 id="verificationTitle">حدود التحقق في النسخة الحالية</h2><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('verificationModal')">×</button></div>
+    <div class="notice">هذه النسخة تجريبية ولا تتصل بخدمة تحقق أو قاعدة بيانات للمستخدمين.</div>
+    <p>لا يوجد حالياً تحقق فعلي من أرقام الهاتف أو الهويات أو الاعتمادات المهنية أو سندات الملكية. البيانات المعروضة اصطناعية، وأي إعلان يضيفه المستخدم يبقى مسودة على جهازه فقط.</p>
+    <p>لا تعتبر أي شارة أو صورة أو تصريح من الناشر دليلاً على الملكية أو سلامة الوضعية القانونية للعقار. تحقّق من الوثائق لدى الجهات المختصة والموثق قبل أي دفع أو التزام.</p>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -432,6 +441,25 @@ function openModal(id){
   const focusable=modal.querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])');
   (focusable||modal).focus();
 }
+function showVerificationInfo(){openModal('verificationModal')}
+async function shareListing(id){
+  const p=items.find(item=>item.id===id);
+  if(!p){showToast('تعذر العثور على الإعلان.');return}
+  const text=`إعلان عقاري تجريبي من DZ IMMO
+${p.title}
+${p.deal} — ${p.wilaya}، ${p.commune}
+السعر: ${fmt(p.price)}
+المساحة: ${p.area} م²
+تنبيه: بيانات تجريبية وليست عرضاً موثقاً.`;
+  if(navigator.share){
+    try{await navigator.share({title:p.title,text});return}
+    catch(error){if(error?.name==='AbortError')return;console.warn('تعذرت المشاركة المباشرة.',error)}
+  }
+  try{
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);showToast('تم نسخ تفاصيل الإعلان للمشاركة.');return}
+  }catch(error){console.warn('تعذر النسخ إلى الحافظة.',error)}
+  window.prompt('انسخ تفاصيل الإعلان للمشاركة:',text);
+}
 function openPublish(){openModal('publishModal')}
 function closeModal(id,fromPopState=false){
   const modal=$(id);
@@ -459,7 +487,7 @@ function showFavorites(){filtered=items.filter(p=>favs.includes(p.id));render();
 function openDetail(id){
   const p=items.find(x=>x.id===id);
   if(!p){showToast('تعذر العثور على العقار.');return}
-  $('detailContent').innerHTML=`<div class="modalHead"><div><h2 id="detailTitle">${esc(p.title)}</h2><small>📍 ${esc(p.commune)}، ${esc(p.wilaya)} · ${esc(p.deal)}</small></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('detailModal')">×</button></div><div class="detailGrid"><div><img class="mainPhoto" id="mainPhoto" src="${esc(safePhotoSource(p.photos[0]))}" alt="${esc(p.title)}" onerror="handleImageError(this)"><div class="thumbs">${p.photos.map((u,i)=>`<img class="${i===0?'sel':''}" src="${esc(safePhotoSource(u))}" alt="${esc(p.title)} — صورة ${i+1}" data-photo-index="${i}" onerror="handleImageError(this)">`).join('')}</div></div><div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><p style="font-size:13.5px;line-height:2">📐 المساحة: ${p.area} م²<br>🛏 الغرف: ${p.rooms||'غير محدد'}<br>🏠 النوع: ${esc(p.type)}<br>👤 الناشر: ${esc(p.seller)}</p><p style="font-size:13px;color:#4a5d6a;line-height:1.9">${esc(p.desc)}</p><div class="notice">عرض اصطناعي للتجربة. لا يوجد تحقق فعلي. لا تدفع أي مبلغ اعتماداً على إعلان فقط.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="toggleFav(${p.id});closeModal('detailModal')">♡ أضف للمفضلة</button><button class="btn outline" onclick="showToast('سيتم فتح نموذج التواصل في المنتج الفعلي.')">💬 تواصل</button></div></div></div>`;
+  $('detailContent').innerHTML=`<div class="modalHead"><div><h2 id="detailTitle">${esc(p.title)}</h2><small>📍 ${esc(p.commune)}، ${esc(p.wilaya)} · ${esc(p.deal)}</small></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal('detailModal')">×</button></div><div class="detailGrid"><div><img class="mainPhoto" id="mainPhoto" src="${esc(safePhotoSource(p.photos[0]))}" alt="${esc(p.title)}" onerror="handleImageError(this)"><div class="thumbs">${p.photos.map((u,i)=>`<img class="${i===0?'sel':''}" src="${esc(safePhotoSource(u))}" alt="${esc(p.title)} — صورة ${i+1}" data-photo-index="${i}" onerror="handleImageError(this)">`).join('')}</div></div><div><div class="price">${fmt(p.price)} <small>${p.deal==='كراء'?'شهرياً':''}</small></div><p style="font-size:13.5px;line-height:2">📐 المساحة: ${p.area} م²<br>🛏 الغرف: ${p.rooms||'غير محدد'}<br>🏠 النوع: ${esc(p.type)}<br>👤 الناشر: ${esc(p.seller)}</p><p style="font-size:13px;color:#4a5d6a;line-height:1.9">${esc(p.desc)}</p><div class="notice">عرض اصطناعي للتجربة. لا يوجد تحقق فعلي. لا تدفع أي مبلغ اعتماداً على إعلان فقط.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="toggleFav(${p.id});closeModal('detailModal')">♡ أضف للمفضلة</button><button class="btn outline" onclick="shareListing( ${p.id} )">↗ مشاركة الإعلان</button></div></div></div>`;
   $('detailContent').querySelectorAll('.thumbs img').forEach((thumbnail,index)=>thumbnail.addEventListener('click',()=>changePhoto(p.id,index,thumbnail)));
   openModal('detailModal');
 }

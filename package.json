@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "تطبيق داري للعقارات في الجزائر",
   "scripts": {
-    "build": "node scripts/prepare-web.js"
+    "build": "npm run check && node scripts/prepare-web.js",
+    "android:sync": "npm run build && npx cap sync android && node scripts/install-android-icon.js",
+    "check": "node scripts/check-web.js"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
